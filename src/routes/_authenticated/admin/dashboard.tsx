@@ -1,0 +1,6 @@
+import { createFileRoute, redirect } from '@tanstack/react-router';
+import { useQuery } from '@tanstack/react-query';
+import { supabase } from '@/integrations/supabase/client';
+import { seo } from '@/lib/catalog';
+export const Route=createFileRoute('/_authenticated/admin/dashboard')({head:()=>seo('Admin Dashboard','Pengelolaan operasional toko Jesika Flower.'),beforeLoad:async({context})=>{const {data,error}=await supabase.from('user_roles').select('role').eq('user_id',context.user.id);if(error||!data?.some(r=>['super_admin','admin','staff'].includes(r.role)))throw redirect({to:'/account'});},component:Admin});
+function Admin(){const {data,isPending}=useQuery({queryKey:['admin-catalog-count'],queryFn:async()=>{const {count,error}=await supabase.from('products').select('id',{count:'exact',head:true});if(error)throw error;return count;}});return <><div className="page-heading"><span className="eyebrow">JESIKA FLOWER OPERATIONS</span><h1>Admin Dashboard</h1></div><section className="page-width section"><h2 className="text-3xl mb-5">Katalog toko</h2><p className="text-sm">{isPending?'Memuat…':`${data??0} produk tersimpan`}</p><p className="mt-5 text-sm text-muted-foreground">Manajemen produk, pesanan, dan laporan belum tersedia pada tahap ini. Tidak ada statistik penjualan contoh.</p></section></>;}

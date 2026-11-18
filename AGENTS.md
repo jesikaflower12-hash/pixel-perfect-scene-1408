@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Use TanStack file routes with leaf metadata, shared storefront chrome in the root, and Query-backed public catalog reads through server functions so SSR remains safe.
+- Keep catalog and user state in Cloud; profiles hold display fields only, protected user_roles hold privileges, and signup assigns only customer so public registration cannot escalate access.
+- Use database RLS as the authorization boundary for every catalog mutation and owner-scoped customer record; UI visibility is not authorization.
+- Keep visual styling and responsive rules in the global semantic-token design system; product photos are separate bundled assets mapped by image key.

@@ -1,0 +1,5 @@
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { catalogOptions, images, seo } from '@/lib/catalog';
+import { useSuspenseQuery } from '@tanstack/react-query';
+export const Route=createFileRoute('/categories')({head:()=>seo('Gift Categories','Koleksi bunga segar, artificial, buket uang, snack, wisuda dan flower box.'),loader:({context})=>context.queryClient.ensureQueryData(catalogOptions),component:Categories});
+function Categories(){const {data}=useSuspenseQuery(catalogOptions);const cats=[...new Set(data.map(p=>p.category))];return <><div className="page-heading"><span className="eyebrow">A GIFT FOR EVERY MOMENT</span><h1>Explore the Collection</h1></div><section className="page-width section"><div className="product-grid">{cats.map(c=>{const p=data.find(p=>p.category===c);return p?<Link key={c} to="/shop" search={{category:c}} className="product-card"><div className="product-photo"><img src={images[p.image_key]} alt={c} loading="lazy" width={374} height={1024}/></div><div className="product-info"><h3>{c}</h3><small>{data.filter(x=>x.category===c).length} pilihan buket</small></div></Link>:null;})}</div></section></>;}

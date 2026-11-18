@@ -1,23 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { ArrowRight, Flower2, Gift, Truck, HeartHandshake, Sparkles, Leaf } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { ProductCard } from '@/components/product-card';
+import { catalogOptions, images, seo } from '@/lib/catalog';
+import hero from '@/assets/floral-hero.jpg';
+export const Route = createFileRoute('/')({head:()=>seo('Say It With Flowers','Buket bunga fresh, artificial, flower box dan hadiah indah untuk setiap momen istimewa.'),loader:({context})=>context.queryClient.ensureQueryData(catalogOptions),component:Home});
+const categories=[['Fresh Flowers','pink-rose','Fresh Flowers'],['Artificial Flowers','artificial-rose','Artificial Flowers'],['Money Bouquet','money','Money Bouquet'],['Snack Bouquet','snack','Snack Bouquet'],['Graduation','graduation','Graduation'],['Flower Box','flower-box','Flower Box']];
+function Home(){const {data:products}=useSuspenseQuery(catalogOptions);return <><section className="hero"><img className="hero-photo" src={hero} alt="Buket mawar lavender dan ivory Jesika Flower" width={1920} height={1024}/><div className="page-width hero-content"><span className="eyebrow flex items-center gap-2"><span className="h-px w-6 bg-primary"/>THE JESIKA FLOWER COLLECTION</span><h1>Say It With<br/><em>Flowers.</em></h1><p className="hero-description">Beautiful fresh flowers and thoughtful gifts for every special moment.</p><div className="hero-buttons"><Button asChild><Link to="/shop" search={{}}>Shop Now <ArrowRight/></Link></Button><Button variant="outline" asChild><Link to="/categories">Explore Collection</Link></Button></div><div className="hero-note"><Sparkles/>Thoughtfully arranged. Beautifully delivered.</div></div><div className="hero-index" aria-hidden="true"><span/><span/><span/></div></section><div className="page-width promise-strip">{[[Flower2,'Fresh & Beautiful','Handpicked, with care'],[Gift,'Made for Your Moments','A gift with a personal touch'],[Truck,'Careful Delivery','From our hands to yours'],[HeartHandshake,'Crafted with Love','Every detail matters']].map(([Icon,title,sub])=>{const I=Icon as typeof Flower2;return <div className="promise" key={String(title)}><I/><div><strong>{String(title)}</strong><small>{String(sub)}</small></div></div>;})}</div><section className="page-width section"><div className="section-title"><span className="eyebrow">A FLOWER FOR EVERY STORY</span><h2>Find Your Perfect Gift</h2><p>Little gestures. Grand celebrations. Something beautiful for everyone.</p></div><div className="category-grid">{categories.map(([name,img,category])=><Link className="category-link" key={name} to="/shop" search={{category}}><div className="category-image"><img src={images[img]} alt={name} loading="lazy" width={125} height={125}/></div>{name}</Link>)}</div></section><section className="section bg-muted"><div className="page-width"><div className="collection-heading"><div><span className="eyebrow">LOVED FOR A REASON</span><h2>Our Best Sellers</h2><p>The bouquets that make hearts bloom.</p></div><Button variant="link" asChild><Link to="/shop" search={{best:true}}>View All Bouquets <ArrowRight/></Link></Button></div><div className="product-grid">{products.filter(p=>p.best_seller).slice(0,4).map(p=><ProductCard key={p.id} product={p}/>)}</div></div></section><section className="page-width section"><div className="collection-heading"><div><span className="eyebrow">FRESH FROM OUR BOUTIQUE</span><h2>New Arrivals</h2><p>Meet the newest additions to our floral collection.</p></div><Button variant="link" asChild><Link to="/shop" search={{sort:'new'}}>Discover More <ArrowRight/></Link></Button></div><div className="product-grid">{products.filter(p=>p.new_arrival).slice(0,4).map(p=><ProductCard key={p.id} product={p}/>)}</div></section><section className="story-band section"><div className="page-width story-inner"><img src={hero} alt="Detail rangkaian bunga Jesika Flower" loading="lazy" width={600} height={350}/><div><span className="eyebrow flex items-center gap-2"><Leaf className="size-4"/>MORE THAN JUST FLOWERS</span><h2>A little beauty.<br/>A lasting memory.</h2><p>Di JESIKA FLOWER, kami percaya setiap bunga memiliki cerita. Dari ungkapan sederhana hingga perayaan besar, rangkaian kami dibuat dengan perhatian untuk momen yang berarti.</p><Button variant="outline" asChild><Link to="/about">Our Story <ArrowRight/></Link></Button></div></div></section></>;}

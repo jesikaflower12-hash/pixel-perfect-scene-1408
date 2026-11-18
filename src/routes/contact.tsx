@@ -1,0 +1,5 @@
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { seo } from '@/lib/catalog';
+import { Button } from '@/components/ui/button';
+export const Route=createFileRoute('/contact')({head:()=>seo('Contact & Custom Bouquets','Konsultasi pilihan bunga dan buket custom bersama Jesika Flower.'),component:Contact});
+function Contact(){return <><div className="page-heading"><span className="eyebrow">LET'S CREATE SOMETHING BEAUTIFUL</span><h1>Let's Talk Flowers</h1></div><section className="page-width section contact-grid"><div><h2>A bouquet, just for you.</h2><p>Untuk buket custom, siapkan jenis bunga, pilihan warna, ukuran, budget, tanggal yang dibutuhkan dan pesan khusus Anda.</p><p className="mt-5">Nomor WhatsApp, alamat, Instagram, serta jam operasional toko belum diberikan.</p></div><div><h2>Stay close to our boutique</h2><p>Kontak resmi sedang disiapkan. Kami tidak menampilkan nomor atau alamat yang belum dikonfirmasi.</p><Button variant="outline" asChild className="mt-6"><Link to="/shop" search={{}}>Jelajahi koleksi sementara</Link></Button></div></section></>;}
