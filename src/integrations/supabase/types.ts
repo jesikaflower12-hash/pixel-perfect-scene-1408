@@ -14,6 +14,35 @@ export type Database = {
   }
   public: {
     Tables: {
+      cart_items: {
+        Row: {
+          created_at: string
+          product_id: string
+          quantity: number
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          product_id: string
+          quantity?: number
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          product_id?: string
+          quantity?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cart_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       categories: {
         Row: {
           active: boolean
@@ -38,6 +67,143 @@ export type Database = {
         }
         Relationships: []
       }
+      order_items: {
+        Row: {
+          id: string
+          order_id: string
+          price: number
+          product_id: string | null
+          product_name: string
+          quantity: number
+        }
+        Insert: {
+          id?: string
+          order_id: string
+          price: number
+          product_id?: string | null
+          product_name: string
+          quantity: number
+        }
+        Update: {
+          id?: string
+          order_id?: string
+          price?: number
+          product_id?: string | null
+          product_name?: string
+          quantity?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          address: string
+          admin_note: string
+          buyer_name: string
+          created_at: string
+          id: string
+          notes: string
+          order_code: string
+          paid_at: string | null
+          payment_method_id: string | null
+          payment_status: string
+          proof_path: string | null
+          status: string
+          total: number
+          updated_at: string
+          user_id: string
+          whatsapp: string
+        }
+        Insert: {
+          address: string
+          admin_note?: string
+          buyer_name: string
+          created_at?: string
+          id?: string
+          notes?: string
+          order_code?: string
+          paid_at?: string | null
+          payment_method_id?: string | null
+          payment_status?: string
+          proof_path?: string | null
+          status?: string
+          total: number
+          updated_at?: string
+          user_id: string
+          whatsapp: string
+        }
+        Update: {
+          address?: string
+          admin_note?: string
+          buyer_name?: string
+          created_at?: string
+          id?: string
+          notes?: string
+          order_code?: string
+          paid_at?: string | null
+          payment_method_id?: string | null
+          payment_status?: string
+          proof_path?: string | null
+          status?: string
+          total?: number
+          updated_at?: string
+          user_id?: string
+          whatsapp?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orders_payment_method_id_fkey"
+            columns: ["payment_method_id"]
+            isOneToOne: false
+            referencedRelation: "payment_methods"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payment_methods: {
+        Row: {
+          account_name: string
+          account_number: string
+          active: boolean
+          created_at: string
+          id: string
+          instructions: string
+          label: string
+        }
+        Insert: {
+          account_name?: string
+          account_number?: string
+          active?: boolean
+          created_at?: string
+          id?: string
+          instructions?: string
+          label: string
+        }
+        Update: {
+          account_name?: string
+          account_number?: string
+          active?: boolean
+          created_at?: string
+          id?: string
+          instructions?: string
+          label?: string
+        }
+        Relationships: []
+      }
       products: {
         Row: {
           active: boolean
@@ -47,6 +213,7 @@ export type Database = {
           description: string
           id: string
           image_key: string
+          image_path: string | null
           name: string
           new_arrival: boolean
           price: number
@@ -63,6 +230,7 @@ export type Database = {
           description?: string
           id?: string
           image_key: string
+          image_path?: string | null
           name: string
           new_arrival?: boolean
           price: number
@@ -79,6 +247,7 @@ export type Database = {
           description?: string
           id?: string
           image_key?: string
+          image_path?: string | null
           name?: string
           new_arrival?: boolean
           price?: number
@@ -170,6 +339,21 @@ export type Database = {
     }
     Functions: {
       is_store_admin: { Args: never; Returns: boolean }
+      is_store_staff: { Args: never; Returns: boolean }
+      place_order: {
+        Args: {
+          _address: string
+          _name: string
+          _notes: string
+          _payment_method: string
+          _whatsapp: string
+        }
+        Returns: string
+      }
+      submit_payment_proof: {
+        Args: { _order: string; _path: string }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role: "super_admin" | "admin" | "staff" | "customer"
