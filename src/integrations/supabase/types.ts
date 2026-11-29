@@ -119,6 +119,7 @@ export type Database = {
           notes: string
           order_code: string
           paid_at: string | null
+          payment_details: Json
           payment_method_id: string | null
           payment_status: string
           proof_path: string | null
@@ -137,6 +138,7 @@ export type Database = {
           notes?: string
           order_code?: string
           paid_at?: string | null
+          payment_details?: Json
           payment_method_id?: string | null
           payment_status?: string
           proof_path?: string | null
@@ -155,6 +157,7 @@ export type Database = {
           notes?: string
           order_code?: string
           paid_at?: string | null
+          payment_details?: Json
           payment_method_id?: string | null
           payment_status?: string
           proof_path?: string | null
@@ -338,6 +341,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      edit_cart: {
+        Args: { _add?: boolean; _product: string; _quantity: number }
+        Returns: undefined
+      }
       is_store_admin: { Args: never; Returns: boolean }
       is_store_staff: { Args: never; Returns: boolean }
       place_order: {
@@ -349,6 +356,15 @@ export type Database = {
           _whatsapp: string
         }
         Returns: string
+      }
+      review_order: {
+        Args: {
+          _note?: string
+          _order: string
+          _payment: string
+          _status: string
+        }
+        Returns: undefined
       }
       submit_payment_proof: {
         Args: { _order: string; _path: string }

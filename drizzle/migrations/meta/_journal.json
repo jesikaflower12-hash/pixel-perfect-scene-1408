@@ -15,6 +15,13 @@
       "when": 1795183404908,
       "tag": "0001_cart_orders_payments",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795926825269,
+      "tag": "0002_secure_commerce_transactions",
+      "breakpoints": true
     }
   ]
 }

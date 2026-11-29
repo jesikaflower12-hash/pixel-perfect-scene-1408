@@ -33,4 +33,6 @@ use the editor.
 - Use TanStack file routes with leaf metadata, shared storefront chrome in the root, and Query-backed public catalog reads through server functions so SSR remains safe.
 - Keep catalog and user state in Cloud; profiles hold display fields only, protected user_roles hold privileges, and signup assigns only customer so public registration cannot escalate access.
 - Use database RLS as the authorization boundary for every catalog mutation and owner-scoped customer record; UI visibility is not authorization.
-- Keep visual styling and responsive rules in the global semantic-token design system; product photos are separate bundled assets mapped by image key.
+- Keep visual styling in global semantic tokens; product photos use bundled defaults or RLS-protected signed Storage URLs.
+- Commerce mutations use authenticated database RPCs with per-user cart locks, stock row locks, price snapshots and owner/staff authorization; direct order writes are revoked to prevent forged totals or payments.
+- Cart, checkout, orders and admin are protected TanStack routes; their browser queries use the generated client and database RLS.

@@ -15,7 +15,7 @@ export const getCatalog = createServerFn({ method: 'GET' }).handler(async () => 
       return fetch(input, { ...init, headers });
     } },
   });
-  const { data, error } = await client.from('products').select('id,slug,name,price,description,category,stock,image_key,best_seller,new_arrival,sample_data,created_at').eq('active', true).order('created_at');
+  const { data, error } = await client.from('products').select('id,slug,name,price,description,category,stock,image_key,image_path,best_seller,new_arrival,sample_data,created_at').eq('active', true).order('created_at');
   if (error) throw new Error('Katalog tidak dapat dimuat. Silakan coba lagi.');
   return data;
 });

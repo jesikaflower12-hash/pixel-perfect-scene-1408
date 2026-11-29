@@ -1,10 +1,9 @@
 # JESIKA FLOWER
 
-- [x] Stage 1: Lavender storefront, 15 sample products, searchable catalog and product details.
-- [x] Stage 1: Cloud customer registration, login, profile and private wishlist.
-- [x] Stage 2 (part): admin product, price and stock editing
-- [ ] Stage 2: category editing, and content settings.
-- [ ] Stage 3: Persistent cart, checkout, delivery scheduling and order tracking — commerce integration awaits approval.
-- [ ] Stage 4: Verified payments and payment evidence — official provider configuration required.
-- [ ] Stage 5: Permissions, reports, vouchers, notifications, requests and operational admin modules.
-- [ ] Stage 6: Production checks, deployment and domain configuration — publish approval and domain required.
+- [x] Storefront and catalog; customer account and wishlist.
+- [x] Database-backed cart and transactional checkout without Shopify.
+- [x] Order history, private proof upload, admin review and status management.
+- [x] Admin product price, stock, category and photo editing.
+- [x] Admin payment methods.
+- [ ] End-to-end customer and admin checks; mobile/laptop checks.
+- [ ] Real bank account: waiting for owner's bank/account details (admin can configure).
