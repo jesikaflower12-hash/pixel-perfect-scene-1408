@@ -36,3 +36,4 @@ use the editor.
 - Keep visual styling in global semantic tokens; product photos use bundled defaults or RLS-protected signed Storage URLs.
 - Commerce mutations use authenticated database RPCs with per-user cart locks, stock row locks, price snapshots and owner/staff authorization; direct order writes are revoked to prevent forged totals or payments.
 - Cart, checkout, orders and admin are protected TanStack routes; their browser queries use the generated client and database RLS.
+- Run Google sign-in through Lovable-managed OAuth and reconcile only display fields into the caller's own profile from the root auth listener, keeping privileges in `user_roles` to prevent client-side role escalation.

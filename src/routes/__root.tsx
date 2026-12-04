@@ -16,6 +16,40 @@ import { StoreShell } from "@/components/store-shell";
 import { Toaster } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 
+function profileMetadataText(metadata: Record<string, unknown>, keys: string[]) {
+  for (const key of keys) {
+    const value = metadata[key];
+    if (typeof value === "string" && value.trim()) return value.trim();
+  }
+  return "";
+}
+
+async function ensureAuthProfile(user: { id: string; user_metadata: Record<string, unknown> }) {
+  const displayName = profileMetadataText(user.user_metadata, ["full_name", "name", "display_name"]);
+  const avatarUrl = profileMetadataText(user.user_metadata, ["avatar_url", "picture", "photo_url"]);
+  const { error: insertError } = await supabase.from("profiles").upsert(
+    { id: user.id, display_name: displayName, avatar_url: avatarUrl || null },
+    { onConflict: "id", ignoreDuplicates: true },
+  );
+  if (insertError) throw insertError;
+
+  const { data: profile, error: readError } = await supabase
+    .from("profiles")
+    .select("display_name,avatar_url")
+    .eq("id", user.id)
+    .maybeSingle();
+  if (readError) throw readError;
+  if (!profile) return;
+
+  const updates: { display_name?: string; avatar_url?: string } = {};
+  if (!profile.display_name.trim() && displayName) updates.display_name = displayName;
+  if (!profile.avatar_url && avatarUrl) updates.avatar_url = avatarUrl;
+  if (Object.keys(updates).length > 0) {
+    const { error: updateError } = await supabase.from("profiles").update(updates).eq("id", user.id);
+    if (updateError) throw updateError;
+  }
+}
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -124,7 +158,15 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
   useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((event) => {
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      if ((event === "SIGNED_IN" || event === "INITIAL_SESSION") && session?.user) {
+        const user = session.user;
+        window.setTimeout(() => {
+          void ensureAuthProfile(user).catch(() => {
+            console.error("Profil akun tidak dapat disinkronkan.");
+          });
+        }, 0);
+      }
       if (!["SIGNED_IN", "SIGNED_OUT", "USER_UPDATED"].includes(event)) return;
       router.invalidate();
       if (event !== "SIGNED_OUT") queryClient.invalidateQueries();

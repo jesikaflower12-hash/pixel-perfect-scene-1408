@@ -29,6 +29,13 @@
       "when": 1796369730064,
       "tag": "0003_scope_product_image_read_access",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796371432911,
+      "tag": "0004_google_profile_avatar_and_self_insert",
+      "breakpoints": true
     }
   ]
 }
