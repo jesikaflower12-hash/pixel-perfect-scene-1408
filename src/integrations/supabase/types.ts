@@ -21,6 +21,7 @@ export type Database = {
           quantity: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           product_id: string
@@ -51,6 +52,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -76,6 +78,7 @@ export type Database = {
           product_name: string
           quantity: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           order_id: string
@@ -119,7 +122,7 @@ export type Database = {
           notes: string
           order_code: string
           paid_at: string | null
-          payment_details: Json
+          payment_details: NonNullable<Json>
           payment_method_id: string | null
           payment_status: string
           proof_path: string | null
@@ -129,6 +132,7 @@ export type Database = {
           user_id: string
           whatsapp: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           admin_note?: string
@@ -138,7 +142,7 @@ export type Database = {
           notes?: string
           order_code?: string
           paid_at?: string | null
-          payment_details?: Json
+          payment_details?: NonNullable<Json>
           payment_method_id?: string | null
           payment_status?: string
           proof_path?: string | null
@@ -157,7 +161,7 @@ export type Database = {
           notes?: string
           order_code?: string
           paid_at?: string | null
-          payment_details?: Json
+          payment_details?: NonNullable<Json>
           payment_method_id?: string | null
           payment_status?: string
           proof_path?: string | null
@@ -187,6 +191,7 @@ export type Database = {
           instructions: string
           label: string
         }
+        ComputedFields: never
         Insert: {
           account_name?: string
           account_number?: string
@@ -225,6 +230,7 @@ export type Database = {
           stock: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           best_seller?: boolean
@@ -269,6 +275,7 @@ export type Database = {
           phone: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string
@@ -291,6 +298,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
@@ -309,6 +317,7 @@ export type Database = {
           product_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           product_id: string
@@ -345,8 +354,8 @@ export type Database = {
         Args: { _add?: boolean; _product: string; _quantity: number }
         Returns: undefined
       }
-      is_store_admin: { Args: never; Returns: boolean }
-      is_store_staff: { Args: never; Returns: boolean }
+      is_store_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_store_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
       place_order: {
         Args: {
           _address: string
